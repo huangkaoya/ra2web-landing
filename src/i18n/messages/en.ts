@@ -2,12 +2,16 @@ import type { Messages } from '../types';
 
 export const en: Messages = {
   meta: {
-    title: 'ra2web — Real-time strategy on every platform',
+    title: 'RA2WEB Official Site | Real-Time Strategy in Your Browser',
     description:
-      'An unofficial remake of Command & Conquer: Red Alert 2, rebuilt with web technology. Open it in your browser and play anywhere — fight players worldwide in real time, or take on the AI.',
-    keywords:
-      'ra2web, Red Alert 2, browser RTS, play Red Alert 2 online, Red Alert 2 on Mac, Red Alert 2 on iPad, Red Alert 2 on phone',
-    ogLocale: 'en_US',
+      'Play RA2WEB (红色井界), a real-time strategy game for desktop and mobile browsers. Join online matches, play campaigns, or challenge the AI.',
+    pages: {
+      news: 'Read official RA2WEB news, game updates, events, and community announcements.',
+      patchNotes: 'Browse past RA2WEB patch notes for a record of features, changes, and fixes.',
+      privacy: 'Read the RA2WEB Privacy Policy to learn how personal information is collected, used, and protected.',
+      cookies: 'Learn how RA2WEB uses cookies and how to manage cookie settings.',
+      tos: 'Read the RA2WEB Terms of Service for rules on accounts, the game, and the website.',
+    },
   },
   switcher: {
     label: 'Language',
@@ -26,10 +30,9 @@ export const en: Messages = {
     closeMenu: 'Close menu',
   },
   banner: {
-    welcome: 'Welcome back,',
-    commander: 'Commander!',
-    line1: 'Time to revisit a true classic of real-time strategy…',
-    line2: '…right in your browser.',
+    welcome: 'Welcome back, Commander!',
+    heading: 'RA2WEB',
+    intro: 'Play classic real-time strategy in your browser. Join an online match, try a campaign, or take on the AI.',
     playNow: 'Play now',
     reliable: 'Always-works version',
     stable: 'Stable server',

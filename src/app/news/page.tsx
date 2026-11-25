@@ -4,6 +4,7 @@ import NewsTag from '@/components/NewsTag';
 import { fetchNewsList } from '@/lib/cms';
 import { getI18n } from '@/i18n/get-locale';
 import { displayBrand, fill, formatDate } from '@/i18n/format';
+import { localizedPath } from '@/i18n/seo';
 
 export default async function NewsPage() {
   const { locale, m } = await getI18n();
@@ -21,7 +22,7 @@ export default async function NewsPage() {
           {news.map((item) => (
             <Link 
               key={item.id} 
-              href={`/news/${item.slug}`}
+              href={localizedPath(`/news/${encodeURIComponent(item.slug)}/`, locale)}
               className="flex flex-col md:flex-row md:items-center justify-between py-4 px-2 border-b border-gray-100 hover:bg-gray-50 transition-all group rounded-none"
             >
               <div className="flex items-center gap-4 flex-1 min-w-0">

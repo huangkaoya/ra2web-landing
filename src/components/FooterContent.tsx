@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useI18n } from '@/i18n/LocaleProvider';
+import { localizedPath } from '@/i18n/seo';
 
 const LINK_URLS = [
   "https://www.pzds.com/?pzfrom=RWKTDJ",
@@ -16,7 +17,7 @@ const LINK_URLS = [
 ];
 
 export default function FooterContent() {
-  const { m } = useI18n();
+  const { locale, m } = useI18n();
   const links = m.footer.links.map((link, index) => ({
     ...link,
     url: LINK_URLS[index],
@@ -32,11 +33,11 @@ export default function FooterContent() {
       </div>
       <div className="policy-links mb-4">
         <p className="text-[#a9abad] text-[13px] flex items-center justify-center flex-wrap gap-1">
-          <a href="/privacy" className="text-[#a9abad] hover:text-white no-underline px-2" rel="nofollow">{m.footer.privacy}</a> 
+          <a href={localizedPath('/privacy/', locale)} className="text-[#a9abad] hover:text-white no-underline px-2" rel="nofollow">{m.footer.privacy}</a>
           <span className="text-[#a9abad]">|</span>
-          <a href="/cookies" className="text-[#a9abad] hover:text-white no-underline px-2" rel="nofollow">{m.footer.cookies}</a> 
+          <a href={localizedPath('/cookies/', locale)} className="text-[#a9abad] hover:text-white no-underline px-2" rel="nofollow">{m.footer.cookies}</a>
           <span className="text-[#a9abad]">|</span>
-          <a href="/tos" className="text-[#a9abad] hover:text-white no-underline px-2" rel="nofollow">{m.footer.tos}</a> 
+          <a href={localizedPath('/tos/', locale)} className="text-[#a9abad] hover:text-white no-underline px-2" rel="nofollow">{m.footer.tos}</a>
           <span className="text-[#a9abad]">|</span>
           <a href="mailto:contact@ra2web.com" className="text-[#a9abad] hover:text-white no-underline px-2" rel="nofollow">{m.footer.contact}</a>
         </p>

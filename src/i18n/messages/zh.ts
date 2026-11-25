@@ -2,12 +2,16 @@ import type { Messages } from '../types';
 
 export const zh: Messages = {
   meta: {
-    title: '红色井界-全平台即时战略爽游',
+    title: 'RA2WEB 红色井界官网｜网页即时战略游戏',
     description:
-      '非官方的红色警戒2重制版，用前端技术完全重构，支持浏览器直接打开随时随地畅玩，和全球玩家实时对战，或者爆锤电脑AI',
-    keywords:
-      '红色警戒下载, 如何玩红警, webra2, 苹果如何玩红警, 平板上如何玩红警, 手机上如何玩红警, 红警, 红警2, 红色警戒2, 网页红警',
-    ogLocale: 'zh_CN',
+      'RA2WEB 红色井界是网页即时战略游戏。电脑、手机和平板打开浏览器即可游玩，支持联机对战、单人战役和 AI 遭遇战。',
+    pages: {
+      news: '查看 RA2WEB 红色井界的官方新闻、游戏更新、赛事活动与社区公告。',
+      patchNotes: '查阅 RA2WEB 红色井界的历史版本更新记录，了解各版本的功能与修复。',
+      privacy: '阅读 RA2WEB 红色井界的隐私政策，了解个人数据如何收集、使用和保护。',
+      cookies: '了解 RA2WEB 红色井界如何使用 Cookie，以及如何管理相关设置。',
+      tos: '阅读 RA2WEB 红色井界的服务条款，了解账号、游戏服务和网站的使用规则。',
+    },
   },
   switcher: {
     label: '语言',
@@ -26,10 +30,9 @@ export const zh: Messages = {
     closeMenu: '关闭菜单',
   },
   banner: {
-    welcome: '欢迎回来,',
-    commander: '指挥官！',
-    line1: '是时候体验和重温真正经典的即时战略游戏玩法……',
-    line2: '……居然可以直接在您的浏览器！！',
+    welcome: '欢迎回来，指挥官！',
+    heading: 'RA2WEB 红色井界',
+    intro: '打开浏览器，随时体验经典即时战略玩法。与其他玩家联机对战，也可以独自挑战战役或 AI。',
     playNow: '立即开始',
     reliable: '必定能打开版',
     stable: '稳定服',

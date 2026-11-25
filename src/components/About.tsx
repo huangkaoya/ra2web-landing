@@ -8,6 +8,7 @@ import RichText from '@/i18n/RichText';
 import BrandText from '@/i18n/BrandText';
 import { useI18n } from '@/i18n/LocaleProvider';
 import { formatDate } from '@/i18n/format';
+import { localizedPath } from '@/i18n/seo';
 
 export default function About() {
   const { locale, m } = useI18n();
@@ -78,7 +79,7 @@ export default function About() {
                     {news.map((item) => (
                       <Link 
                         key={item.id} 
-                        href={`/news/${item.slug}`} 
+                        href={localizedPath(`/news/${encodeURIComponent(item.slug)}/`, locale)}
                         className="group flex flex-col sm:flex-row sm:items-center justify-between py-4 px-2 border-b border-[#1d3953] hover:bg-[#10243a] transition-all rounded-none"
                       >
                         <div className="flex items-center gap-4 flex-1 min-w-0">
@@ -111,7 +112,7 @@ export default function About() {
                       <h3 className="text-2xl md:text-[24px] font-bold uppercase text-white leading-7">{m.about.progressTitle}<span className="block text-sm font-normal text-[#ff9000] mt-1">{m.about.progressStatus}</span></h3>
                       <p className="pt-7 pb-5 text-[#aebdca] leading-6">{m.about.progressBody}</p>
                       <p className="text-[#aebdca] leading-6">
-                        {m.about.progressBefore}<Link href="/news" className="text-[#ff9408] hover:text-[#ff9408] hover:underline">{m.about.progressLink}</Link>{m.about.progressAfter}
+                        {m.about.progressBefore}<Link href={localizedPath('/news/', locale)} className="text-[#ff9408] hover:text-[#ff9408] hover:underline">{m.about.progressLink}</Link>{m.about.progressAfter}
                       </p>
                     </div>
                     <div className="clear-both"></div>

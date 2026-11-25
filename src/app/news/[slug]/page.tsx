@@ -7,18 +7,52 @@ import ShareBar, { MobileShareBar } from '@/components/ShareBar';
 import NewsTag from '@/components/NewsTag';
 import { getI18n } from '@/i18n/get-locale';
 import { displayBrand, fill, formatDate } from '@/i18n/format';
+import { localizedPath, pageMetadata } from '@/i18n/seo';
 
-export default async function NewsDetail({ params }: { params: Promise<{ slug: string }> }) {
+type NewsDetailProps = { params: Promise<{ slug: string }> };
+const getNewsPost = cache((routeSlug: string) => {
+  // The route parameter can arrive percent-encoded from Next.js.
+  let slug = routeSlug;
+  try {
+    slug = decodeURIComponent(routeSlug);
+  } catch {
+    // An already-decoded CMS slug may contain a literal percent character.
+  }
+  return fetchNewsBySlug(slug);
+});
+
+export async function generateMetadata({ params }: NewsDetailProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getNewsPost(slug);
+  if (!post) return { robots: { index: false } };
+
+  const excerpt = (post.summary?.trim() || post.content || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const characters = Array.from(excerpt);
+  const description = characters.length > 160 ? `${characters.slice(0, 159).join('')}…` : excerpt;
+
+  // The English URL translates navigation, while CMS articles share one body.
+  return pageMetadata(`/news/${encodeURIComponent(post.slug)}/`, 'zh', {
+    title: `${post.title} | RA2WEB`,
+    description: description || post.title,
+    type: 'article',
+  });
+}
+
+export default async function NewsDetail({ params }: NewsDetailProps) {
   const { slug } = await params;
   const { locale, m } = await getI18n();
-  const post = await fetchNewsBySlug(slug);
+  const post = await getNewsPost(slug);
 
   if (!post) {
     notFound();
   }
 
   return (
-    <SubpageLayout title={m.news.title}>
+    <SubpageLayout title={m.news.title} titleAs="p">
       <article className="max-w-4xl mx-auto py-12 px-4 md:px-0">
         <header className="mb-12 border-b border-gray-100 pb-10 text-left">
           <div className="flex flex-col items-start gap-4">
@@ -66,7 +100,7 @@ export default async function NewsDetail({ params }: { params: Promise<{ slug: s
             <MobileShareBar />
 
             <footer className="mt-20 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6">
-              <Link href="/news" className="text-gray-500 hover:text-[#ff9408] transition-colors flex items-center gap-2 font-bold group">
+              <Link href={localizedPath('/news/', locale)} className="text-gray-500 hover:text-[#ff9408] transition-colors flex items-center gap-2 font-bold group">
                 <span className="group-hover:-translate-x-1 transition-transform">←</span> {m.news.back}
               </Link>
               <div className="text-xs text-gray-400 font-mono">
@@ -79,3 +113,5 @@ export default async function NewsDetail({ params }: { params: Promise<{ slug: s
     </SubpageLayout>
   );
 }
+import type { Metadata } from 'next';
+import { cache } from 'react';

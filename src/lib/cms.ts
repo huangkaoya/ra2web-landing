@@ -65,17 +65,19 @@ export async function fetchNewsList({ limit = 10 }: { limit?: number } = {}): Pr
 }
 
 export async function fetchNewsBySlug(slug: string): Promise<CmsNewsDetail | null> {
+  if (slug === '.' || slug === '..') return null;
+
   try {
-    return await cmsFetch<CmsNewsDetail>(`/news/${slug}`);
+    return await cmsFetch<CmsNewsDetail>(`/news/${encodeURIComponent(slug)}`);
   } catch {
     return null;
   }
 }
 
-export async function fetchNewsSlugs(): Promise<CmsNewsSlug[]> {
+export async function fetchNewsSlugs(signal?: AbortSignal): Promise<CmsNewsSlug[]> {
   const site = getSiteSlug();
   try {
-    const data = await cmsFetch<CmsNewsSlug[]>(`/news/slugs?tag=${site}`);
+    const data = await cmsFetch<CmsNewsSlug[]>(`/news/slugs?tag=${site}`, { signal });
     return Array.isArray(data) ? data : [];
   } catch {
     return [];

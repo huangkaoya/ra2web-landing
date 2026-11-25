@@ -37,6 +37,6 @@
   ],
   "exclude": [
     "node_modules",
-    "src/i18n/negotiate.test.ts"
+    "src/i18n/locale.test.ts"
   ]
 }

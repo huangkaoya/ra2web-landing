@@ -6,8 +6,7 @@ import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { getLocaleContext } from "@/i18n/get-locale";
 import { getMessages } from "@/i18n/messages";
 import { htmlLang } from "@/i18n/format";
-import { localeAlternates } from "@/i18n/seo";
-import { LOCALE_BOOTSTRAP } from "@/i18n/cookie";
+import { pageMetadata, SITE_ORIGIN } from "@/i18n/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,33 +20,25 @@ const geistMono = Geist_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, pathname } = await getLocaleContext();
-  const meta = getMessages(locale).meta;
-  const alternateLocale = locale === "zh" ? "en_US" : "zh_CN";
-  const { canonical, languages } = localeAlternates(pathname, locale);
+  const m = getMessages(locale);
+  const metadataBase = new URL(SITE_ORIGIN);
+  if (pathname === "/") {
+    return { metadataBase, ...pageMetadata(pathname, locale, m.meta) };
+  }
+
+  const pages: Record<string, { title: string; description: string }> = {
+    "/news/": { title: m.news.title, description: m.meta.pages.news },
+    "/patch-notes/": { title: m.patchNotes.title, description: m.meta.pages.patchNotes },
+    "/privacy/": { title: m.privacy.title, description: m.meta.pages.privacy },
+    "/cookies/": { title: m.cookies.title, description: m.meta.pages.cookies },
+    "/tos/": { title: m.tos.title, description: m.meta.pages.tos },
+  };
+  const page = pages[pathname];
+  if (!page) return { metadataBase };
 
   return {
-    metadataBase: new URL("https://www.ra2web.com"),
-    title: meta.title,
-    description: meta.description,
-    keywords: meta.keywords,
-    alternates: {
-      canonical,
-      languages,
-    },
-    openGraph: {
-      title: meta.title,
-      description: meta.description,
-      locale: meta.ogLocale,
-      alternateLocale: [alternateLocale],
-      siteName: "ra2web",
-      type: "website",
-      url: canonical,
-    },
-    twitter: {
-      card: "summary",
-      title: meta.title,
-      description: meta.description,
-    },
+    metadataBase,
+    ...pageMetadata(pathname, locale, { ...page, title: `${page.title} | RA2WEB` }),
   };
 }
 
@@ -64,7 +55,6 @@ export default async function RootLayout({
       <head>
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-        <script dangerouslySetInnerHTML={{ __html: LOCALE_BOOTSTRAP }} />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}

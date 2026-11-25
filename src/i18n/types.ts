@@ -2,14 +2,6 @@ export const LOCALES = ['zh', 'en'] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
-export const LOCALE_COOKIE = 'ra2web_locale';
-
-export const LOCALE_MAX_AGE = 60 * 60 * 24 * 365;
-
-export function isLocale(value: string | null | undefined): value is Locale {
-  return value === 'zh' || value === 'en';
-}
-
 export type TextBlock =
   | { type: 'p'; text: string }
   | { type: 'ul'; items: string[] }
@@ -26,8 +18,13 @@ export type Messages = {
   meta: {
     title: string;
     description: string;
-    keywords: string;
-    ogLocale: string;
+    pages: {
+      news: string;
+      patchNotes: string;
+      privacy: string;
+      cookies: string;
+      tos: string;
+    };
   };
   switcher: {
     label: string;
@@ -47,9 +44,8 @@ export type Messages = {
   };
   banner: {
     welcome: string;
-    commander: string;
-    line1: string;
-    line2: string;
+    heading: string;
+    intro: string;
     playNow: string;
     reliable: string;
     stable: string;

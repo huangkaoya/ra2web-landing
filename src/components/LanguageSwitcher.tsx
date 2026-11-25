@@ -1,7 +1,6 @@
 'use client';
 
 import { useI18n } from '@/i18n/LocaleProvider';
-import { writeLocaleCookie } from '@/i18n/cookie';
 import type { Locale } from '@/i18n/types';
 
 export default function LanguageSwitcher({ className = '' }: { className?: string }) {
@@ -9,7 +8,6 @@ export default function LanguageSwitcher({ className = '' }: { className?: strin
 
   const choose = (next: Locale) => {
     if (next === locale) return;
-    writeLocaleCookie(next);
     const url = new URL(window.location.href);
     if (next === 'en') url.searchParams.set('lang', 'en');
     else url.searchParams.delete('lang');

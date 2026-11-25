@@ -37,8 +37,9 @@ export default function Banner() {
         <div className="flex flex-col lg:flex-row items-center">
           {/* Left Side - Welcome Text */}
           <div className="lg:w-2/5 mb-8 lg:mb-0 lg:pr-8">
-            <h3 className="text-5xl font-bold mb-6">{m.banner.welcome} <br></br><span className="text-[#ff9000]">{m.banner.commander}</span></h3>
-            <p className="text-xl mb-8">{m.banner.line1} <br /><br />{m.banner.line2}</p>
+            <p className="mb-2 text-lg font-bold text-[#ff9000]">{m.banner.welcome}</p>
+            <h1 className="mb-6 text-4xl font-bold md:text-5xl">{m.banner.heading}</h1>
+            <p className="mb-8 text-xl">{m.banner.intro}</p>
             <div className="flex flex-wrap gap-4">
               <a 
                 href="https://game.ra2web.com/" 
@@ -74,10 +75,11 @@ export default function Banner() {
                 <div 
                   key={index}
                   className={`slider-item transition-opacity duration-1000 absolute inset-0 ${index === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
+                  aria-hidden={index !== currentSlide}
                 >
                   <Image
                     src={slide.image}
-                    alt={slide.title}
+                    alt=""
                     fill
                     className="absolute inset-0 w-full h-full object-cover"
                   />
@@ -104,4 +106,4 @@ export default function Banner() {
       </div>
     </div>
   );
-} 
+}

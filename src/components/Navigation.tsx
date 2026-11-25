@@ -5,11 +5,12 @@ import Link from 'next/link';
 import LanguageSwitcher from './LanguageSwitcher';
 import UnifiedAccount from './UnifiedAccount';
 import { useI18n } from '@/i18n/LocaleProvider';
+import { localizedPath } from '@/i18n/seo';
 
 const SECTION_IDS = ['home', 'about', 'features', 'community', 'media', 'donate', 'play'];
 
 export default function Navigation() {
-  const { m } = useI18n();
+  const { locale, m } = useI18n();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
@@ -19,7 +20,7 @@ export default function Navigation() {
     { href: '#features', label: m.nav.features },
     { href: '#community', label: m.nav.community },
     { href: '#media', label: m.nav.media },
-    { href: '/news', label: m.nav.news, isPageLink: true },
+    { href: localizedPath('/news/', locale), label: m.nav.news, isPageLink: true },
     { href: 'https://gonghui.k0s.cn', label: m.nav.play, isExternal: true },
   ];
 
@@ -103,7 +104,7 @@ export default function Navigation() {
         <div className="container mx-auto px-4 max-w-[1100px] h-full flex justify-between items-center">
           {/* 在移动设备上固定小尺寸，在桌面设备上根据滚动状态变化 */}
           <Link 
-            href="/#home" 
+            href={`${localizedPath('/', locale)}#home`}
             onClick={(e) => handleNavClick(e, '#home')} 
             className={`site-logo shrink-0 bg-contain bg-no-repeat bg-left-top w-[106px] h-[50px] mt-[3px] md:transition-all md:duration-500 ${isScrolled ? 'md:w-[106px] md:h-[50px] md:mt-[3px]' : 'md:w-[158px] md:h-[75px] md:mt-[15px]'}`}
             style={{ backgroundImage: "url('/img/logo.png')" }}
@@ -207,4 +208,4 @@ export default function Navigation() {
       </nav>
     </header>
   );
-} 
+}
