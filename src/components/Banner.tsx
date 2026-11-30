@@ -42,6 +42,8 @@ export default function Banner() {
             <p className="mb-8 text-xl">{m.banner.intro}</p>
             <a
               href="https://web.youlidefuchou.com/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="mb-4 inline-flex min-h-12 max-w-full items-center justify-center bg-[#ffd365] px-6 py-3 text-center text-lg leading-snug font-bold text-[#281700] shadow-[0_0_20px_#ff900055] transition-colors hover:bg-[#ffe292] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd365]"
             >
               {m.banner.playYuri}
