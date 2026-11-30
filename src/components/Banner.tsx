@@ -40,6 +40,12 @@ export default function Banner() {
             <p className="mb-2 text-lg font-bold text-[#ff9000]">{m.banner.welcome}</p>
             <h1 className="mb-6 text-4xl font-bold md:text-5xl">{m.banner.heading}</h1>
             <p className="mb-8 text-xl">{m.banner.intro}</p>
+            <a
+              href="https://web.youlidefuchou.com/"
+              className="mb-4 inline-flex min-h-12 max-w-full items-center justify-center bg-[#ffd365] px-6 py-3 text-center text-lg leading-snug font-bold text-[#281700] shadow-[0_0_20px_#ff900055] transition-colors hover:bg-[#ffe292] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd365]"
+            >
+              {m.banner.playYuri}
+            </a>
             <div className="flex flex-wrap gap-4">
               <a 
                 href="https://game.ra2web.com/" 

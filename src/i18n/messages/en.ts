@@ -34,6 +34,7 @@ export const en: Messages = {
     heading: 'RA2WEB',
     intro: 'Play classic real-time strategy in your browser. Join an online match, try a campaign, or take on the AI.',
     playNow: 'Play now',
+    playYuri: 'Play Yuri’s Revenge Now',
     reliable: 'Always-works version',
     stable: 'Stable server',
     slides: [

@@ -47,6 +47,7 @@ export type Messages = {
     heading: string;
     intro: string;
     playNow: string;
+    playYuri: string;
     reliable: string;
     stable: string;
     slides: { title: string; subtitle: string }[];

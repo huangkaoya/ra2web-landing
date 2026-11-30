@@ -34,6 +34,7 @@ export const zh: Messages = {
     heading: 'RA2WEB 红色井界',
     intro: '打开浏览器，随时体验经典即时战略玩法。与其他玩家联机对战，也可以独自挑战战役或 AI。',
     playNow: '立即开始',
+    playYuri: '立即开玩《尤里的复仇》',
     reliable: '必定能打开版',
     stable: '稳定服',
     slides: [
