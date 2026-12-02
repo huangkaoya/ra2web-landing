@@ -1,6 +1,9 @@
 export const GAME_PRIMARY_ORIGIN = 'https://game.ra2web.com';
 export const GAME_FALLBACK_ORIGIN = 'https://gonghui.k0s.cn';
 
+/** Visible href for every play link. This is never the fallback host. */
+export const GAME_ENTRY_URL = 'https://game.ra2web.com/';
+
 const PROBE_TIMEOUT_MS = 5000;
 
 export type GameTarget = {
@@ -30,9 +33,6 @@ export function gameEntryUrls(legacyUrl: string): GameEntryUrls {
     fallback: gameDestination(GAME_FALLBACK_ORIGIN, target),
   };
 }
-
-/** Root entry used by every current play link. */
-export const GAME_ENTRY_URL = gameEntryUrls(`${GAME_FALLBACK_ORIGIN}/`).primary;
 
 function sanitizePath(pathname: string): string {
   if (!pathname.startsWith('/') || pathname.startsWith('//') || /[\u0000\r\n\\]/.test(pathname)) {
