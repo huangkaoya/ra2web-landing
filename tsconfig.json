@@ -37,6 +37,7 @@
   ],
   "exclude": [
     "node_modules",
-    "src/i18n/locale.test.ts"
+    "src/i18n/locale.test.ts",
+    "src/lib/game-entry.test.ts"
   ]
 }

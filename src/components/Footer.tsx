@@ -2,6 +2,7 @@
 
 import FooterContent from './FooterContent';
 import { useI18n } from '@/i18n/LocaleProvider';
+import { GAME_ENTRY_HREF } from '@/lib/game-entry';
 
 export default function Footer() {
   const { m } = useI18n();
@@ -17,7 +18,7 @@ export default function Footer() {
         <div className="w-64 h-[2px] bg-[#ff9408] mx-auto"></div>
         <div className="py-6">
           <a 
-            href="https://gonghui.k0s.cn" 
+            href={GAME_ENTRY_HREF} 
             target="_blank" 
             rel="nofollow" 
             className="launch_game inline-block"

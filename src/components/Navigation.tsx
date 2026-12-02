@@ -6,6 +6,7 @@ import LanguageSwitcher from './LanguageSwitcher';
 import UnifiedAccount from './UnifiedAccount';
 import { useI18n } from '@/i18n/LocaleProvider';
 import { localizedPath } from '@/i18n/seo';
+import { GAME_ENTRY_HREF } from '@/lib/game-entry';
 
 const SECTION_IDS = ['home', 'about', 'features', 'community', 'media', 'donate', 'play'];
 
@@ -21,7 +22,7 @@ export default function Navigation() {
     { href: '#community', label: m.nav.community },
     { href: '#media', label: m.nav.media },
     { href: localizedPath('/news/', locale), label: m.nav.news, isPageLink: true },
-    { href: 'https://gonghui.k0s.cn', label: m.nav.play, isExternal: true },
+    { href: GAME_ENTRY_HREF, label: m.nav.play, isExternal: true },
   ];
 
   const toggleMenu = () => {

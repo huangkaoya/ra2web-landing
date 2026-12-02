@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useI18n } from '@/i18n/LocaleProvider';
 import { fill } from '@/i18n/format';
+import { GAME_ENTRY_HREF } from '@/lib/game-entry';
 
 const SLIDE_IMAGES = [
   "/img/Slider-img1b.jpg",
@@ -50,7 +51,7 @@ export default function Banner() {
             </a>
             <div className="flex flex-wrap gap-4">
               <a 
-                href="https://game.ra2web.com/" 
+                href={GAME_ENTRY_HREF} 
                 target="_blank" 
                 rel="nofollow"
                 className="inline-flex items-center justify-center whitespace-nowrap bg-[#ff9000] hover:bg-[#e3860e] text-white font-bold py-3 px-8 text-lg transition-colors duration-300"
@@ -66,7 +67,7 @@ export default function Banner() {
                 {m.banner.reliable}
               </a>
               <a 
-                href="https://gonghui.k0s.cn/"
+                href={GAME_ENTRY_HREF}
                 target="_blank" 
                 rel="nofollow"
                 className="inline-flex items-center justify-center whitespace-nowrap border border-white hover:border-[#ff9000] hover:text-[#ff9000] text-white font-bold py-3 px-8 text-lg transition-colors duration-300"
