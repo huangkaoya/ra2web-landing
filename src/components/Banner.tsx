@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useI18n } from '@/i18n/LocaleProvider';
 import { fill } from '@/i18n/format';
-import { GAME_ENTRY_HREF } from '@/lib/game-entry';
+import GameEntryLink from './GameEntryLink';
 
 const SLIDE_IMAGES = [
   "/img/Slider-img1b.jpg",
@@ -50,14 +50,12 @@ export default function Banner() {
               {m.banner.playYuri}
             </a>
             <div className="flex flex-wrap gap-4">
-              <a 
-                href={GAME_ENTRY_HREF} 
-                target="_blank" 
+              <GameEntryLink
                 rel="nofollow"
                 className="inline-flex items-center justify-center whitespace-nowrap bg-[#ff9000] hover:bg-[#e3860e] text-white font-bold py-3 px-8 text-lg transition-colors duration-300"
               >
                 {m.banner.playNow}
-              </a>
+              </GameEntryLink>
               <a
                 href="https://www.bilibili.com/toy/m7OYj6aBWZJxSY4I"
                 target="_blank"
@@ -66,14 +64,12 @@ export default function Banner() {
               >
                 {m.banner.reliable}
               </a>
-              <a 
-                href={GAME_ENTRY_HREF}
-                target="_blank" 
+              <GameEntryLink
                 rel="nofollow"
                 className="inline-flex items-center justify-center whitespace-nowrap border border-white hover:border-[#ff9000] hover:text-[#ff9000] text-white font-bold py-3 px-8 text-lg transition-colors duration-300"
               >
                 {m.banner.stable}
-              </a>
+              </GameEntryLink>
             </div>
           </div>
           

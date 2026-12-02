@@ -1,7 +1,7 @@
 export const GAME_PRIMARY_ORIGIN = 'https://game.ra2web.com';
 export const GAME_FALLBACK_ORIGIN = 'https://gonghui.k0s.cn';
 
-const ENTRY_PATH = '/play/';
+const PROBE_TIMEOUT_MS = 5000;
 
 export type GameTarget = {
   pathname: string;
@@ -9,35 +9,30 @@ export type GameTarget = {
   hash: string;
 };
 
-/**
- * Same-origin href for a game entry.
- * Only the path, query, and hash of `legacyUrl` are kept. The host is ignored
- * so callers cannot turn this into an open redirect.
- */
-export function gameEntryHref(legacyUrl: string): string {
-  const url = new URL(legacyUrl);
-  const params = new URLSearchParams();
-  if (url.pathname !== '/') params.set('path', url.pathname);
-  if (url.search) params.set('query', url.search.slice(1));
-  if (url.hash) params.set('hash', url.hash.slice(1));
-  const qs = params.toString();
-  return qs ? `${ENTRY_PATH}?${qs}` : ENTRY_PATH;
-}
+export type GameEntryUrls = {
+  primary: string;
+  fallback: string;
+};
 
-export function targetFromSearchParams(searchParams: Pick<URLSearchParams, 'get'>): GameTarget {
+/**
+ * Copy path, query, and hash onto the primary and fallback origins.
+ * The host of `legacyUrl` is ignored so this cannot become an open redirect.
+ */
+export function gameEntryUrls(legacyUrl: string): GameEntryUrls {
+  const url = new URL(legacyUrl);
+  const target: GameTarget = {
+    pathname: url.pathname || '/',
+    query: url.search.startsWith('?') ? url.search.slice(1) : '',
+    hash: url.hash.startsWith('#') ? url.hash.slice(1) : '',
+  };
   return {
-    pathname: searchParams.get('path') ?? '/',
-    query: searchParams.get('query') ?? '',
-    hash: searchParams.get('hash') ?? '',
+    primary: gameDestination(GAME_PRIMARY_ORIGIN, target),
+    fallback: gameDestination(GAME_FALLBACK_ORIGIN, target),
   };
 }
 
-/**
- * Current user-facing game links are all the origin root: the gonghui URLs
- * have no extra path, query, or hash, and the existing game.ra2web.com link
- * is the same shape. They share one entry href.
- */
-export const GAME_ENTRY_HREF = gameEntryHref(`${GAME_FALLBACK_ORIGIN}/`);
+/** Root entry used by every current play link. */
+export const GAME_ENTRY_URL = gameEntryUrls(`${GAME_FALLBACK_ORIGIN}/`).primary;
 
 function sanitizePath(pathname: string): string {
   if (!pathname.startsWith('/') || pathname.startsWith('//') || /[\u0000\r\n\\]/.test(pathname)) {
@@ -73,33 +68,23 @@ export function gameDestination(origin: string, target: GameTarget): string {
   return parsed.href;
 }
 
-const PROBE_TIMEOUT_MS = 5000;
-
 /**
- * Server-side availability check for the primary game URL.
- * A thrown fetch (DNS, TLS, connection, timeout) or an HTTP 5xx uses the fallback.
- * Any other status means the new host answered, including redirects and 4xx, so a
- * bot-block response does not hide a game the browser can still open.
+ * Browser availability check. `no-cors` makes a real GET without reading the
+ * response, so a missing CORS header does not count as the host being down.
+ * Only a thrown fetch (DNS, connection, TLS, timeout) selects the fallback.
  */
-export async function resolveGameEntry(target: GameTarget, fetchImpl: typeof fetch = fetch): Promise<string> {
-  const primary = gameDestination(GAME_PRIMARY_ORIGIN, target);
-  const fallback = gameDestination(GAME_FALLBACK_ORIGIN, target);
+export async function chooseGameEntryUrl(pageUrl: string, fetchImpl: typeof fetch = fetch): Promise<string> {
+  const { primary, fallback } = gameEntryUrls(pageUrl);
   const probe = new URL(primary);
   probe.hash = '';
 
   try {
-    const response = await fetchImpl(probe.href, {
+    await fetchImpl(probe.href, {
       method: 'GET',
-      redirect: 'manual',
+      mode: 'no-cors',
       cache: 'no-store',
       signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
-      headers: {
-        Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8',
-        'User-Agent': 'Mozilla/5.0 (compatible; Ra2Web/1.0)',
-      },
     });
-    await response.body?.cancel().catch(() => undefined);
-    if (response.status >= 500) return fallback;
     return primary;
   } catch {
     return fallback;

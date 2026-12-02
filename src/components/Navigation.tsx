@@ -6,7 +6,8 @@ import LanguageSwitcher from './LanguageSwitcher';
 import UnifiedAccount from './UnifiedAccount';
 import { useI18n } from '@/i18n/LocaleProvider';
 import { localizedPath } from '@/i18n/seo';
-import { GAME_ENTRY_HREF } from '@/lib/game-entry';
+import { followGameEntry } from './GameEntryLink';
+import { GAME_ENTRY_URL } from '@/lib/game-entry';
 
 const SECTION_IDS = ['home', 'about', 'features', 'community', 'media', 'donate', 'play'];
 
@@ -22,7 +23,7 @@ export default function Navigation() {
     { href: '#community', label: m.nav.community },
     { href: '#media', label: m.nav.media },
     { href: localizedPath('/news/', locale), label: m.nav.news, isPageLink: true },
-    { href: GAME_ENTRY_HREF, label: m.nav.play, isExternal: true },
+    { href: GAME_ENTRY_URL, label: m.nav.play, isExternal: true },
   ];
 
   const toggleMenu = () => {
@@ -137,7 +138,7 @@ export default function Navigation() {
                 const isActive = sectionId === activeSection;
                 const Tag = item.isPageLink ? Link : 'a';
                 const linkProps = item.isExternal 
-                  ? { target: "_blank", rel: "nofollow noopener noreferrer" } 
+                  ? { target: "_blank", rel: "nofollow noopener noreferrer", onClick: (e: React.MouseEvent<HTMLAnchorElement>) => { void followGameEntry(e); } } 
                   : { onClick: (e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, item.href) }; 
 
                 return (
@@ -186,7 +187,7 @@ export default function Navigation() {
             const isActive = sectionId === activeSection;
             const Tag = item.isPageLink ? Link : 'a';
             const linkProps = item.isExternal 
-              ? { target: "_blank", rel: "nofollow noopener noreferrer", onClick: () => setMobileMenuOpen(false) } 
+              ? { target: "_blank", rel: "nofollow noopener noreferrer", onClick: (e: React.MouseEvent<HTMLAnchorElement>) => { setMobileMenuOpen(false); void followGameEntry(e); } } 
               : { onClick: (e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, item.href) };
 
             return (

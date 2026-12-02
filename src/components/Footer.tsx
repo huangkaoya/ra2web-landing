@@ -2,7 +2,7 @@
 
 import FooterContent from './FooterContent';
 import { useI18n } from '@/i18n/LocaleProvider';
-import { GAME_ENTRY_HREF } from '@/lib/game-entry';
+import GameEntryLink from './GameEntryLink';
 
 export default function Footer() {
   const { m } = useI18n();
@@ -17,14 +17,12 @@ export default function Footer() {
         <p className="py-6"></p>
         <div className="w-64 h-[2px] bg-[#ff9408] mx-auto"></div>
         <div className="py-6">
-          <a 
-            href={GAME_ENTRY_HREF} 
-            target="_blank" 
-            rel="nofollow" 
+          <GameEntryLink
+            rel="nofollow"
             className="launch_game inline-block"
           >
             <span className="logo block w-[316px] h-[150px] bg-[url('/img/cd-logo.png')] bg-no-repeat mx-auto my-6 hover:filter hover:brightness-110 hover:drop-shadow-[0_0_20px_red] transition-all"></span>
-          </a>
+          </GameEntryLink>
         </div>
       </div>
       <footer className="w-full text-center bg-black/60">
