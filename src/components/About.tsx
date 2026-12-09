@@ -38,6 +38,17 @@ export default function About() {
             <RichText text={paragraph} />
           </p>
         ))}
+        <p className="text-center max-w-3xl mx-auto mb-8 text-[#b9c7d4]">
+          {m.about.yuriGuideBefore}
+          <a
+            href="https://youlidefuchou.com/web-play-guide"
+            hrefLang="zh-CN"
+            className="text-[#ff9408] underline underline-offset-2 hover:text-[#ffd365]"
+          >
+            {m.about.yuriGuideLink}
+          </a>
+          {m.about.yuriGuideAfter}
+        </p>
         
         <div className="w-64 h-[2px] bg-[#ff9408] mx-auto mb-12"></div>
         

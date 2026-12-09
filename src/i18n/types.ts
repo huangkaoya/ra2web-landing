@@ -56,6 +56,9 @@ export type Messages = {
   about: {
     title: string;
     paragraphs: string[];
+    yuriGuideBefore: string;
+    yuriGuideLink: string;
+    yuriGuideAfter: string;
     tabNews: string;
     tabSpecs: string;
     lobbyAlt: string;
