@@ -1,6 +1,7 @@
 import Navigation from '../components/Navigation';
 import Banner from '../components/Banner';
 import About from '../components/About';
+import Rera21 from '../components/Rera21';
 import Features from '../components/Features';
 import Community from '../components/Community';
 import Media from '../components/Media';
@@ -18,6 +19,7 @@ export default function Home() {
           <div className="bgcolor h-[74px] w-full bg-gradient-to-b from-[#06111d] to-[#081522]"></div>
           <div id="container" className="overflow-hidden w-full">
             <About />
+            <Rera21 />
             <Features />
             <Community />
             <Media />

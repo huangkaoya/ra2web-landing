@@ -71,6 +71,15 @@ export type Messages = {
     specsTitle: string;
     specs: string[];
   };
+  rera21: {
+    title: string;
+    status: string;
+    paragraphs: string[];
+    repo: string;
+    site: string;
+    issues: string;
+    community: string;
+  };
   features: {
     title: string;
     items: { title: string; description: string }[];

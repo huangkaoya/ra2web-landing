@@ -79,6 +79,19 @@ export const zh: Messages = {
       '浏览器: 最新版本的 Google Chrome, Mozilla Firefox, Microsoft Edge or Safari (尽可能避免使用 Firefox)',
     ],
   },
+  rera21: {
+    title: 'RERA21',
+    status: '火热开发中',
+    paragraphs: [
+      'RERA21 是 RA2WEB 团队开发的开源新引擎，面向《尤里的复仇》，也覆盖《红色警戒2》。项目采用现代语言 Rust 与现代架构，以 MIT 许可证开放源码，目前火热开发中。战役与联机仍在开发。',
+      '安卓、iOS、Windows 与 macOS 全部支持。无论你想在安卓手机上玩红色警戒或尤里的复仇，还是在 iOS、Windows、macOS 上体验这款新引擎，都可以从这里了解项目并参与试用。',
+      '欢迎到仓库一起开发，试用后反馈问题，并加入社区群。社区群信息请关注微信公众号「王二火大」获取。',
+    ],
+    repo: '开源仓库',
+    site: '项目官网',
+    issues: '反馈问题',
+    community: '加入社区群',
+  },
   features: {
     title: '核心特色',
     items: [
