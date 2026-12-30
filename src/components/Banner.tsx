@@ -13,7 +13,7 @@ const SLIDE_IMAGES = [
 ];
 
 export default function Banner() {
-  const { m } = useI18n();
+  const { m, locale } = useI18n();
   const [currentSlide, setCurrentSlide] = useState(0);
   const slides = m.banner.slides.map((slide, index) => ({
     image: SLIDE_IMAGES[index],
@@ -70,6 +70,9 @@ export default function Banner() {
               >
                 {m.banner.stable}
               </GameEntryLink>
+              <a href="#rera21" className="inline-flex items-center border border-white px-6 py-3 text-lg font-bold hover:border-[#ff9000] hover:text-[#ff9000]">
+                {locale === 'zh' ? '桌面客户端下载' : 'Desktop downloads'}
+              </a>
             </div>
           </div>
           

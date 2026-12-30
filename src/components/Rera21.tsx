@@ -1,5 +1,8 @@
 "use client";
 
+import Link from 'next/link';
+import DesktopDownloads, { version } from './DesktopDownloads';
+import { localizedPath } from '@/i18n/seo';
 import { useI18n } from '@/i18n/LocaleProvider';
 
 const REPO_URL = 'https://github.com/ra2web/RERA21';
@@ -12,12 +15,12 @@ const outlineClassName =
   'inline-flex items-center justify-center border border-[#2a4660] px-6 py-3 text-[16px] text-[#e8f1f8] no-underline transition-colors hover:border-[#ff9408] hover:bg-[#ff9408] hover:text-white';
 
 export default function Rera21() {
-  const { m } = useI18n();
+  const { m, locale } = useI18n();
 
   return (
     <section
       id="rera21"
-      className="border-y border-[#18334d] bg-[#0d2033] py-16 text-[#e8f1f8]"
+      className="scroll-mt-24 border-y border-[#18334d] bg-[#0d2033] py-16 text-[#e8f1f8]"
     >
       <div className="container mx-auto max-w-[1100px] px-4">
         <h2 className="mb-3 text-center font-['Oswald',sans-serif] text-4xl font-normal uppercase leading-[60px] md:text-[50px]">
@@ -31,6 +34,14 @@ export default function Rera21() {
             {paragraph}
           </p>
         ))}
+
+        <div className="my-9 text-center">
+          <h3 className="mb-4 text-xl font-bold">{locale === 'zh' ? '桌面客户端下载' : 'Desktop downloads'} · {version}</h3>
+          <DesktopDownloads />
+          <Link className="mt-4 inline-block text-[#ffb444] underline underline-offset-4" href={localizedPath('/download/', locale)}>
+            {locale === 'zh' ? '查看安装与资源导入指南' : 'Installation and game data guide'}
+          </Link>
+        </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={linkClassName}>
