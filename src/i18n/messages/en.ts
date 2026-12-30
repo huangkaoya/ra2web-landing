@@ -83,7 +83,7 @@ export const en: Messages = {
     title: 'RERA21',
     status: 'Under active development',
     paragraphs: [
-      'RERA21 is a new open-source engine from the RA2WEB team for Yuri’s Revenge, and it also covers Red Alert 2. Written in Rust, it uses a modern language and a modern architecture, is released under the MIT license, and is under active, hot development. Campaign and online play are still in development.',
+      'RERA21 is a new open-source engine from the RA2WEB team for Yuri’s Revenge, and it also covers Red Alert 2. Written in Rust, it uses a modern language and a modern architecture, is released under the MIT license, and is under active, hot development. Both the Red Alert 2 and Yuri’s Revenge campaigns are now supported. We’re continuing to improve online multiplayer. Give them a try!',
       'Get the desktop client for Windows, macOS or Linux. On first launch, import the game files you own.',
       'You are welcome to develop together in the repository, try the engine and report bugs, and join the community group. For community group information, follow the WeChat official account 「王二火大」.',
     ],
