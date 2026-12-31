@@ -1,4 +1,4 @@
-export const version = 'v0.0.3';
+export const version = 'v0.0.4';
 const root = `https://dl.rera21.com/releases/${version}/RERA21-${version}-`;
 export const packages = [
   { os: 'Windows', arch: 'x64', file: 'windows-x64.zip' },
