@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import DesktopDownloads, { version } from './DesktopDownloads';
+import ClientDownloads, { version } from './ClientDownloads';
 import { localizedPath } from '@/i18n/seo';
 import { useI18n } from '@/i18n/LocaleProvider';
 
@@ -36,8 +36,8 @@ export default function Rera21() {
         ))}
 
         <div className="my-9 text-center">
-          <h3 className="mb-4 text-xl font-bold">{locale === 'zh' ? '桌面客户端下载' : 'Desktop downloads'} · {version}</h3>
-          <DesktopDownloads />
+          <h3 className="mb-4 text-xl font-bold">{locale === 'zh' ? '客户端下载' : 'Client downloads'} · {version}</h3>
+          <ClientDownloads locale={locale} />
           <Link className="mt-4 inline-block text-[#ffb444] underline underline-offset-4" href={localizedPath('/download/', locale)}>
             {locale === 'zh' ? '查看安装与资源导入指南' : 'Installation and game data guide'}
           </Link>

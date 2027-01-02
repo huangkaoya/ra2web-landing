@@ -71,7 +71,7 @@ export default function Banner() {
                 {m.banner.stable}
               </GameEntryLink>
               <a href="#rera21" className="inline-flex items-center border border-white px-6 py-3 text-lg font-bold hover:border-[#ff9000] hover:text-[#ff9000]">
-                {locale === 'zh' ? '桌面客户端下载' : 'Desktop downloads'}
+                {locale === 'zh' ? '客户端下载' : 'Download RERA21'}
               </a>
             </div>
           </div>
