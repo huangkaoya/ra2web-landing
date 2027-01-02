@@ -32,14 +32,11 @@ export default function FooterContent() {
         <LanguageSwitcher />
       </div>
       <div className="policy-links mb-4">
-        <p className="text-[#a9abad] text-[13px] flex items-center justify-center flex-wrap gap-1">
-          <a href={localizedPath('/privacy/', locale)} className="text-[#a9abad] hover:text-white no-underline px-2" rel="nofollow">{m.footer.privacy}</a>
-          <span className="text-[#a9abad]">|</span>
-          <a href={localizedPath('/cookies/', locale)} className="text-[#a9abad] hover:text-white no-underline px-2" rel="nofollow">{m.footer.cookies}</a>
-          <span className="text-[#a9abad]">|</span>
-          <a href={localizedPath('/tos/', locale)} className="text-[#a9abad] hover:text-white no-underline px-2" rel="nofollow">{m.footer.tos}</a>
-          <span className="text-[#a9abad]">|</span>
-          <a href="mailto:contact@ra2web.com" className="text-[#a9abad] hover:text-white no-underline px-2" rel="nofollow">{m.footer.contact}</a>
+        <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-[#a9abad]">
+          <a href={localizedPath('/privacy/', locale)} className="text-[#a9abad] no-underline hover:text-white" rel="nofollow">{m.footer.privacy}</a>
+          <a href={localizedPath('/cookies/', locale)} className="text-[#a9abad] no-underline hover:text-white" rel="nofollow">{m.footer.cookies}</a>
+          <a href={localizedPath('/tos/', locale)} className="text-[#a9abad] no-underline hover:text-white" rel="nofollow">{m.footer.tos}</a>
+          <a href="mailto:contact@ra2web.com" className="text-[#a9abad] no-underline hover:text-white" rel="nofollow">{m.footer.contact}</a>
         </p>
       </div>
       
@@ -68,7 +65,7 @@ export default function FooterContent() {
             >
               {link.name}
               {link.description && (
-                <span className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 bg-black/80 text-white text-xs px-3 py-1 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden max-w-[220px] -translate-x-1/2 rounded bg-black/80 px-3 py-1 text-xs whitespace-normal text-white opacity-0 transition-opacity group-hover:opacity-100 md:block">
                   {link.description}
                 </span>
               )}

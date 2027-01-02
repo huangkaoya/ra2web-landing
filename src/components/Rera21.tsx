@@ -4,15 +4,18 @@ import Link from 'next/link';
 import ClientDownloads, { version } from './ClientDownloads';
 import { localizedPath } from '@/i18n/seo';
 import { useI18n } from '@/i18n/LocaleProvider';
-
-const REPO_URL = 'https://github.com/ra2web/RERA21';
-const SITE_URL = 'https://rera21.org/';
-const ISSUES_URL = 'https://github.com/ra2web/RERA21/issues';
+import {
+  RERA21_ISSUES_URL,
+  RERA21_RELEASE_URL,
+  RERA21_REPO_URL,
+  RERA21_SITE_URL,
+  rera21WebPlayUrl,
+} from '@/lib/rera21';
 
 const linkClassName =
-  'inline-flex items-center justify-center border border-[#ff9408] bg-[#ff9408] px-6 py-3 text-[16px] text-white no-underline transition-colors hover:border-[#e3860e] hover:bg-[#e3860e]';
+  'inline-flex min-h-11 items-center justify-center border border-[#ff9408] bg-[#ff9408] px-5 py-2 text-sm font-semibold text-[#1a1204] no-underline transition-colors hover:bg-[#ffb444]';
 const outlineClassName =
-  'inline-flex items-center justify-center border border-[#2a4660] px-6 py-3 text-[16px] text-[#e8f1f8] no-underline transition-colors hover:border-[#ff9408] hover:bg-[#ff9408] hover:text-white';
+  'inline-flex min-h-11 items-center justify-center border border-[rgba(62,200,216,0.4)] px-5 py-2 text-sm font-semibold text-[#d7eef3] no-underline transition-colors hover:border-[#ff9408] hover:text-[#ff9408]';
 
 export default function Rera21() {
   const { m, locale } = useI18n();
@@ -20,38 +23,45 @@ export default function Rera21() {
   return (
     <section
       id="rera21"
-      className="scroll-mt-24 border-y border-[#18334d] bg-[#0d2033] py-16 text-[#e8f1f8]"
+      className="scroll-mt-24 border-y border-[rgba(62,200,216,0.22)] bg-[#0d2033] py-16 text-[#e8f1f8]"
     >
       <div className="container mx-auto max-w-[1100px] px-4">
-        <h2 className="mb-3 text-center font-['Oswald',sans-serif] text-4xl font-normal uppercase leading-[60px] md:text-[50px]">
-          {m.rera21.title}
-        </h2>
-        <p className="mb-8 text-center text-sm font-normal text-[#ff9000]">{m.rera21.status}</p>
-        <div className="mx-auto mb-12 h-[2px] w-64 bg-[#ff9408]"></div>
+        <p className="cmd-kicker mb-3 text-center">OPEN ENGINE</p>
+        <h2 className="mb-3 text-center text-3xl font-semibold md:text-4xl">{m.rera21.title}</h2>
+        <p className="mb-2 text-center text-sm text-[#ff9408]">{m.rera21.status}</p>
+        <p className="mb-8 text-center text-sm text-[#3ec8d8]">{m.rera21.platforms}</p>
 
         {m.rera21.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="mx-auto mb-4 max-w-3xl text-center text-[#b9c7d4] last:mb-10">
+          <p key={paragraph} className="mx-auto mb-4 max-w-3xl text-center leading-7 text-[#b9c7d4] last:mb-10">
             {paragraph}
           </p>
         ))}
 
-        <div className="my-9 text-center">
-          <h3 className="mb-4 text-xl font-bold">{locale === 'zh' ? '客户端下载' : 'Client downloads'} · {version}</h3>
+        <div className="my-9">
+          <h3 className="mb-4 text-center text-xl font-semibold">{m.rera21.downloads} · {version}</h3>
           <ClientDownloads locale={locale} />
-          <Link className="mt-4 inline-block text-[#ffb444] underline underline-offset-4" href={localizedPath('/download/', locale)}>
-            {locale === 'zh' ? '查看安装与资源导入指南' : 'Installation and game data guide'}
-          </Link>
+          <div className="mt-4 text-center">
+            <Link className="text-[#ffb444] underline underline-offset-4" href={localizedPath('/download/', locale)}>
+              {m.rera21.guide}
+            </Link>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={linkClassName}>
+          <a href={rera21WebPlayUrl(locale)} target="_blank" rel="noopener noreferrer" className={linkClassName}>
+            {m.rera21.webPlay}
+          </a>
+          <a href={RERA21_REPO_URL} target="_blank" rel="noopener noreferrer" className={outlineClassName}>
             {m.rera21.repo}
           </a>
-          <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className={outlineClassName}>
+          <a href={RERA21_SITE_URL} target="_blank" rel="noopener noreferrer" className={outlineClassName}>
             {m.rera21.site}
           </a>
-          <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" className={outlineClassName}>
+          <a href={RERA21_ISSUES_URL} target="_blank" rel="noopener noreferrer" className={outlineClassName}>
             {m.rera21.issues}
+          </a>
+          <a href={RERA21_RELEASE_URL} target="_blank" rel="noopener noreferrer" className={outlineClassName}>
+            {m.install.more}
           </a>
           <a href="#community" className={outlineClassName}>
             {m.rera21.community}

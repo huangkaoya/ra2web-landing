@@ -6,7 +6,7 @@ import { fetchNewsSlugs } from '@/lib/cms';
 export const revalidate = 0;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const localizedPages = ['/', '/news/', '/download/'].flatMap((pathname) => {
+  const localizedPages = ['/', '/news/', '/download/', '/patch-notes/'].flatMap((pathname) => {
     const { languages } = localeAlternates(pathname, 'zh');
     return [languages['zh-CN'], languages.en].map((url) => ({
       url,

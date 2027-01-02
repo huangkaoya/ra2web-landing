@@ -18,12 +18,14 @@ export type Messages = {
   meta: {
     title: string;
     description: string;
+    keywords: string;
     pages: {
       news: string;
       patchNotes: string;
       privacy: string;
       cookies: string;
       tos: string;
+      download: string;
     };
   };
   switcher: {
@@ -33,25 +35,66 @@ export type Messages = {
   };
   nav: {
     home: string;
+    launchpad: string;
     features: string;
     community: string;
     media: string;
     news: string;
+    download: string;
+    faq: string;
     play: string;
     logoAria: string;
     openMenu: string;
     closeMenu: string;
   };
   banner: {
+    kicker: string;
     welcome: string;
     heading: string;
     intro: string;
+    playRera: string;
     playNow: string;
     playYuri: string;
     reliable: string;
     stable: string;
+    download: string;
+    platforms: string;
     slides: { title: string; subtitle: string }[];
     goToSlide: string;
+  };
+  launchpad: {
+    title: string;
+    intro: string;
+    tabWeb: string;
+    tabDesktop: string;
+    tabMobile: string;
+    webLead: string;
+    desktopLead: string;
+    mobileLead: string;
+    reraWebTitle: string;
+    reraWebBody: string;
+    browserTitle: string;
+    browserBody: string;
+    biliTitle: string;
+    biliBody: string;
+    yuriTitle: string;
+    yuriBody: string;
+    open: string;
+    download: string;
+    notes: string;
+  };
+  install: {
+    title: string;
+    intro: string;
+    steps: { title: string; body: string }[];
+    saveNote: string;
+    dataNote: string;
+    more: string;
+  };
+  faq: {
+    title: string;
+    intro: string;
+    items: { q: string; a: string }[];
   };
   about: {
     title: string;
@@ -74,11 +117,15 @@ export type Messages = {
   rera21: {
     title: string;
     status: string;
+    platforms: string;
     paragraphs: string[];
+    webPlay: string;
     repo: string;
     site: string;
     issues: string;
     community: string;
+    downloads: string;
+    guide: string;
   };
   features: {
     title: string;

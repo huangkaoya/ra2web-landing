@@ -21,11 +21,11 @@ export default function Media() {
   return (
     <section 
       id="media" 
-      className="py-16 bg-cover bg-center bg-no-repeat text-white"
-      style={{ backgroundImage: 'url("/img/Features-bg.jpg")' }}
+      className="scroll-mt-24 bg-[#0a1628] py-16 text-white"
     >
       <div className="container mx-auto px-4 max-w-[1100px]">
-        <h2 className="text-4xl md:text-[50px] font-normal uppercase font-['Oswald',sans-serif] leading-[60px] text-center mb-8">{m.media.title}</h2>
+        <p className="cmd-kicker mb-3 text-center">RECON</p>
+        <h2 className="mb-8 text-center text-3xl font-semibold md:text-4xl">{m.media.title}</h2>
         <div className="w-64 h-[2px] bg-[#ff9408] mx-auto mb-12"></div>
         
         {/* Video Section */}

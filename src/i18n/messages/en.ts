@@ -2,15 +2,19 @@ import type { Messages } from '../types';
 
 export const en: Messages = {
   meta: {
-    title: 'RA2WEB Official Site | Real-Time Strategy in Your Browser',
+    title: 'Red Alert 2 Download & Play Online | RA2WEB | Yuri’s Revenge',
     description:
-      'Play RA2WEB (红色井界), a real-time strategy game for desktop and mobile browsers. Join online matches, play campaigns, or challenge the AI.',
+      'Download Red Alert 2 tools and Yuri’s Revenge clients from RA2WEB. Play online in the browser, or install RERA21 on Windows, macOS, Linux, Android, and iOS.',
+    keywords:
+      'Red Alert 2 download, Yuri’s Revenge download, play Red Alert 2 online, Red Alert 2 browser, Windows client, macOS Red Alert 2, Linux Yuri’s Revenge, Android APK, iOS IPA, RA2WEB, RERA21',
     pages: {
       news: 'Read official RA2WEB news, game updates, events, and community announcements.',
       patchNotes: 'Browse past RA2WEB patch notes for a record of features, changes, and fixes.',
       privacy: 'Read the RA2WEB Privacy Policy to learn how personal information is collected, used, and protected.',
       cookies: 'Learn how RA2WEB uses cookies and how to manage cookie settings.',
       tos: 'Read the RA2WEB Terms of Service for rules on accounts, the game, and the website.',
+      download:
+        'Download RERA21 v0.0.5 for Windows, macOS, Linux, Android APK, and unsigned iOS IPA. Game files are not included; import your own files on first launch.',
     },
   },
   switcher: {
@@ -20,23 +24,31 @@ export const en: Messages = {
   },
   nav: {
     home: 'Home',
+    launchpad: 'Launch',
     features: 'Features',
     community: 'Community',
     media: 'Media',
     news: 'News',
-    play: 'Play now!',
+    download: 'Download',
+    faq: 'FAQ',
+    play: 'Play',
     logoAria: 'Back to home',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
   },
   banner: {
-    welcome: 'Welcome back, Commander!',
+    kicker: 'Tactical command center',
+    welcome: 'Welcome back, Commander',
     heading: 'RA2WEB',
-    intro: 'Play classic real-time strategy in your browser. Join an online match, try a campaign, or take on the AI.',
-    playNow: 'Play now',
-    playYuri: 'Play Yuri’s Revenge Now',
-    reliable: 'Always-works version',
+    intro:
+      'Download Red Alert 2 clients or play online in your browser. RERA21 covers Windows, macOS, Linux, Android, and iOS, with direct web play for Red Alert 2 and Yuri’s Revenge.',
+    playRera: 'Play RERA21 on the web',
+    playNow: 'Play in browser',
+    playYuri: 'Play Yuri’s Revenge',
+    reliable: 'Bilibili Toy',
     stable: 'Stable server',
+    download: 'Client downloads',
+    platforms: 'Android, iOS, Windows, macOS, and Linux are all supported',
     slides: [
       { title: 'Soviets vs. Allies across the sea', subtitle: 'Match footage' },
       {
@@ -47,12 +59,88 @@ export const en: Messages = {
     ],
     goToSlide: 'Go to slide {n}',
   },
+  launchpad: {
+    title: 'Multi-platform launchpad',
+    intro: 'Pick a path for your device: web direct play, desktop clients, or Android and iOS. Every client and mobile package is RERA21 v0.0.5.',
+    tabWeb: 'Web direct play',
+    tabDesktop: 'Desktop clients',
+    tabMobile: 'Android & iOS',
+    webLead: 'Start without installing. RERA21 web play, the RA2WEB browser server, Bilibili Toy, and the Yuri’s Revenge web entry all stay available.',
+    desktopLead: 'Download the RERA21 v0.0.5 package for your system. Extract Windows and Linux archives first. On a Mac, choose Apple Silicon or Intel.',
+    mobileLead: 'Android uses the ARM64 APK. iOS uses an unsigned IPA that you must sign yourself. Phones and tablets still need your own game files.',
+    reraWebTitle: 'RERA21 web play',
+    reraWebBody: 'Open the RERA21 web build in the current language. Useful if you want to try the open-source engine before installing a client.',
+    browserTitle: 'RA2WEB browser play',
+    browserBody: 'Enter game.ra2web.com for online matches, campaigns, or skirmishes. Desktop and mobile browsers both work.',
+    biliTitle: 'Bilibili Toy',
+    biliBody: 'The Bilibili Toy entry stays available so you can launch from that platform.',
+    yuriTitle: 'Yuri’s Revenge web play',
+    yuriBody: 'Open the Yuri’s Revenge web entry, load expansion files, and start a skirmish or online match.',
+    open: 'Enter',
+    download: 'Download package',
+    notes: 'Packages do not include game files. Skirmish opening rules changed in v0.0.5; keep your previous version to continue existing skirmish saves.',
+  },
+  install: {
+    title: 'Install and import game files',
+    intro: 'After you download a Red Alert 2 client, extract or install it, then import the Red Alert 2 and Yuri’s Revenge files you own. The expansion still needs the base game files.',
+    steps: [
+      {
+        title: 'Choose a package',
+        body: 'On Windows x64, extract the ZIP fully. On Linux x64, extract the tar.gz archive and run the client. On a Mac, open About This Mac: choose Apple Silicon for an M-series chip or Intel for an Intel processor, then drag the app from the DMG to Applications.',
+      },
+      {
+        title: 'Prepare mobile builds',
+        body: 'Install the Android ARM64 APK. The iOS IPA is unsigned and must be signed with your own method. Android and iOS builds are test releases, and touch controls are still improving.',
+      },
+      {
+        title: 'Import game files',
+        body: 'On desktop, scan for game files or pick the install folder. On phones and tablets, import files with the picker. First launch can also use Get game files. Classic mods need their own setup on top of imported original files.',
+      },
+    ],
+    saveNote: 'v0.0.5 changed skirmish opening rules. Keep the previous client if you need to finish existing skirmish saves.',
+    dataNote: 'RERA21 packages do not include commercial game files. Get original Red Alert 2 and Yuri’s Revenge from EA or an authorized store.',
+    more: 'Read the v0.0.5 release notes and checksums',
+  },
+  faq: {
+    title: 'Download and play FAQ',
+    intro: 'Answers for Red Alert 2 download, Yuri’s Revenge download, browser play, and clients on every platform.',
+    items: [
+      {
+        q: 'Where can I download Red Alert 2 tools?',
+        a: 'This site offers RERA21 packages from the RA2WEB team for Windows, macOS, Linux, Android, and iOS. The packages do not include original game files. Get Red Alert 2 from EA or an authorized store, then import those files.',
+      },
+      {
+        q: 'Do I need a second client for Yuri’s Revenge?',
+        a: 'No. One RERA21 client manages both games. Import the Red Alert 2 base files and the Yuri’s Revenge files, then switch modes in the client.',
+      },
+      {
+        q: 'How do I play Red Alert 2 online in the browser?',
+        a: 'Open RERA21 web play, or enter the RA2WEB browser server at game.ra2web.com. Bilibili Toy and the Yuri’s Revenge web entry also remain available on desktop and mobile browsers.',
+      },
+      {
+        q: 'How do I play on Android or iOS?',
+        a: 'Download the RERA21 ARM64 APK for Android. On iPhone and iPad, download the unsigned IPA and sign it yourself. You can also skip the client and use web play in a mobile browser.',
+      },
+      {
+        q: 'How do I play on Windows, macOS, or Linux?',
+        a: 'Download the matching RERA21 v0.0.5 package, extract or install it, and import your game files. macOS builds are split into Apple Silicon and Intel. Linux needs X11 or XWayland, Vulkan drivers, and ALSA.',
+      },
+      {
+        q: 'Which platforms does RERA21 support?',
+        a: 'Android, iOS, Windows, macOS, and Linux are all supported, and a web play entry is available. Import the game files you own on first launch.',
+      },
+      {
+        q: 'Where do I find community group information?',
+        a: 'Follow the WeChat official account 「王二火大」 for community news, guides, and group details. This site does not publish group numbers.',
+      },
+    ],
+  },
   about: {
     title: 'About ra2web',
     paragraphs: [
-      'ra2web is currently a browser real-time strategy game. Before November 3, 2026, it was the Chinese mirror site of an overseas project. After it brought that project a huge amount of traffic, the partnership ended. That project is the first game engine built entirely on web technology to stand alongside the well-known real-time strategy game Command & Conquer: Red Alert 2, a closed-source project with full intellectual property. People call it “网页红警”, and more than 200,000 players around the world love it.',
-      'Early on, ra2web focused on the experience across every platform. It provided a Chinese translation and, on the Chinese mirror site, added mobile quick panels (a virtual stick, shortcuts, and more) on top of the game API. That greatly improved the experience for players in Greater China, and it continues to fight piracy and clean up the game ecosystem.',
-      'Now that the partnership with the overseas project has ended, ra2web has switched to the 王二火大 game engine and continues to serve players around the world. Campaigns, advanced AI, full mobile support, racing, and more are all included.',
+      'ra2web is a fully self-developed real-time strategy platform from the RA2WEB team, built around Command & Conquer: Red Alert 2 and Yuri’s Revenge. Players often call it “网页红警”. Open a browser on a computer, phone, or tablet and you can start playing.',
+      'The project keeps improving the experience on every platform: a Chinese interface, mobile quick panels (a virtual stick, shortcuts, and more), campaigns, advanced AI, full mobile support, racing, and continued work against piracy.',
+      'Browser play currently uses the 王二火大 game engine and continues to serve players worldwide. Desktop and mobile players can also use the open-source RERA21 engine on Windows, macOS, Linux, Android, and iOS.',
       'Anyone who wants to help build the community, and help this new one thrive, is sincerely welcome!',
     ],
     yuriGuideBefore: 'New to playing Yuri’s Revenge in your browser? See the ',
@@ -82,15 +170,19 @@ export const en: Messages = {
   rera21: {
     title: 'RERA21',
     status: 'Under active development',
+    platforms: 'Android, iOS, Windows, macOS, and Linux are all supported',
     paragraphs: [
-      'RERA21 is a new open-source engine from the RA2WEB team for Yuri’s Revenge, and it also covers Red Alert 2. Written in Rust, it uses a modern language and a modern architecture, is released under the MIT license, and is under active, hot development. Both the Red Alert 2 and Yuri’s Revenge campaigns are now supported. We’re continuing to improve online multiplayer. Give them a try!',
-      'Download RERA21 for Windows, macOS or Linux, or try the Android and iOS test builds. On first launch, import the game files you own.',
-      'You are welcome to develop together in the repository, try the engine and report bugs, and join the community group. For community group information, follow the WeChat official account 「王二火大」.',
+      'RERA21 is a fully self-developed open-source engine from the RA2WEB team for Yuri’s Revenge, and it also covers Red Alert 2. Written in Rust with a modern architecture, it is released under the MIT license. Both campaigns are supported, and online multiplayer continues to improve.',
+      'Android, iOS, Windows, macOS, and Linux are all supported, and web play is available. Current client and mobile packages are v0.0.5. On first launch, import the game files you own, or choose Get game files.',
+      'You are welcome to develop in the repository and report issues after trying a build. For community group information, follow the WeChat official account 「王二火大」.',
     ],
+    webPlay: 'Open web play',
     repo: 'Repository',
     site: 'Project site',
     issues: 'Report issues',
-    community: 'Join the community',
+    community: 'Community news',
+    downloads: 'Client downloads',
+    guide: 'Installation and game data guide',
   },
   features: {
     title: 'Features',

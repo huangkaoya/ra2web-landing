@@ -11,10 +11,11 @@ export default function Support() {
   return (
     <section 
       id="donate" 
-      className="py-16 bg-[#0d2033] text-[#e8f1f8] border-y border-[#18334d]"
+      className="scroll-mt-24 border-y border-[rgba(62,200,216,0.22)] bg-[#0d2033] py-16 text-[#e8f1f8]"
     >
       <div className="container mx-auto px-4 max-w-[1100px] text-center">
-        <h2 className="text-4xl md:text-[50px] font-normal uppercase font-['Oswald',sans-serif] leading-[60px] text-center mb-8"><BrandText text={m.support.title} /></h2>
+        <p className="cmd-kicker mb-3 text-center">LOGISTICS</p>
+        <h2 className="mb-8 text-center text-3xl font-semibold md:text-4xl"><BrandText text={m.support.title} /></h2>
         <div className="w-64 h-[2px] bg-[#ff9408] mx-auto"></div>
         <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-[#b9c7d4] md:text-base">
           {m.support.channelNotice}

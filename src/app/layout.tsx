@@ -28,6 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const pages: Record<string, { title: string; description: string }> = {
     "/news/": { title: m.news.title, description: m.meta.pages.news },
+    "/download/": { title: locale === "zh" ? "RERA21 客户端下载" : "RERA21 client downloads", description: m.meta.pages.download },
     "/patch-notes/": { title: m.patchNotes.title, description: m.meta.pages.patchNotes },
     "/privacy/": { title: m.privacy.title, description: m.meta.pages.privacy },
     "/cookies/": { title: m.cookies.title, description: m.meta.pages.cookies },
