@@ -102,10 +102,11 @@ export default function Sponsors() {
   return (
     <section 
       id="sponsors" 
-      className="py-16 bg-[#081522] text-[#e8f1f8]"
+      className="scroll-mt-24 bg-[#0a1628] py-16 text-[#e8f1f8]"
     >
       <div className="container mx-auto px-4 max-w-[1100px]">
-        <h2 className="text-4xl md:text-[50px] font-normal uppercase font-['Oswald',sans-serif] leading-[60px] text-center mb-8">{m.sponsors.title}</h2>
+        <p className="cmd-kicker mb-3 text-center">ALLIES</p>
+        <h2 className="mb-8 text-center text-3xl font-semibold md:text-4xl">{m.sponsors.title}</h2>
         <p className="text-center max-w-2xl mx-auto mb-8 text-[#b9c7d4]">
           {m.sponsors.intro}
         </p>

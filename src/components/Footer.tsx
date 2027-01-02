@@ -9,11 +9,11 @@ export default function Footer() {
   return (
     <section 
       id="play" 
-      className="text-white bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: 'url("/img/Get-bg.jpg")' }}
+      className="cmd-grid scroll-mt-24 text-white"
     >
-      <div className="Center container mx-auto max-w-[1100px] text-center py-28">
-        <h2 className="text-5xl md:text-[57px] font-normal uppercase leading-[60px] font-['Oswald',sans-serif]">{m.footer.playNow}</h2>
+      <div className="Center container mx-auto max-w-[1100px] py-20 text-center">
+        <p className="cmd-kicker mb-3">LAUNCH</p>
+        <h2 className="text-4xl font-semibold md:text-5xl">{m.footer.playNow}</h2>
         <p className="py-6"></p>
         <div className="w-64 h-[2px] bg-[#ff9408] mx-auto"></div>
         <div className="py-6">
@@ -25,7 +25,7 @@ export default function Footer() {
           </GameEntryLink>
         </div>
       </div>
-      <footer className="w-full text-center bg-black/60">
+      <footer className="w-full border-t border-[rgba(62,200,216,0.22)] bg-[#07111d] text-center">
         <FooterContent />
       </footer>
     </section>

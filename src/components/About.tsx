@@ -9,11 +9,12 @@ import BrandText from '@/i18n/BrandText';
 import { useI18n } from '@/i18n/LocaleProvider';
 import { formatDate } from '@/i18n/format';
 import { localizedPath } from '@/i18n/seo';
+import type { CmsNewsListItem } from '@/lib/cms';
 
 export default function About() {
   const { locale, m } = useI18n();
   const [activeTab, setActiveTab] = useState('news');
-  const [news, setNews] = useState<any[]>([]);
+  const [news, setNews] = useState<CmsNewsListItem[]>([]);
 
   useEffect(() => {
     if (activeTab === 'news') {
@@ -29,10 +30,11 @@ export default function About() {
   return (
     <section 
       id="about" 
-      className="py-16 bg-[#081522] text-[#e8f1f8]"
+      className="scroll-mt-24 bg-[#0a1628] py-16 text-[#e8f1f8]"
     >
       <div className="container mx-auto px-4 max-w-[1100px]">
-        <h2 className="text-4xl md:text-[50px] font-normal uppercase font-['Oswald',sans-serif] leading-[60px] text-center mb-8"><BrandText text={m.about.title} /></h2>
+        <p className="cmd-kicker mb-3 text-center">DOSSIER</p>
+        <h2 className="mb-8 text-center text-3xl font-semibold md:text-4xl"><BrandText text={m.about.title} /></h2>
         {m.about.paragraphs.map((paragraph) => (
           <p key={paragraph} className="text-center max-w-3xl mx-auto mb-4 text-[#b9c7d4] last:mb-8">
             <RichText text={paragraph} />
@@ -95,12 +97,12 @@ export default function About() {
                       >
                         <div className="flex items-center gap-4 flex-1 min-w-0">
                           <NewsTag category={item.category || '公告'} />
-                          <h4 className="text-base font-bold text-[#f3f7fb] group-hover:text-[#ff9408] transition-colors truncate">
+                          <h4 className="text-base font-bold leading-6 text-[#f3f7fb] transition-colors group-hover:text-[#ff9408]">
                             {item.title}
                           </h4>
                         </div>
                         <div className="flex items-center gap-4 text-xs text-[#8197aa] mt-2 sm:mt-0 shrink-0">
-                          <span className="font-mono">{formatDate(item.published_at, locale)}</span>
+                          <span className="font-mono">{formatDate(item.published_at || '', locale)}</span>
                           <span className="text-[#ff9408] font-bold group-hover:translate-x-1 transition-transform">→</span>
                         </div>
                       </Link>

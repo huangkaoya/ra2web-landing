@@ -11,16 +11,16 @@ export default function PatchNotes() {
   return (
     <SubpageLayout title={patchNotes.title}>
       <div className="space-y-6">
-        <h2 className="text-4xl font-normal uppercase font-['Oswald',sans-serif] mb-8 text-center">{patchNotes.heading}</h2>
-        <div className="w-64 h-[2px] bg-[#ff9408] mx-auto mb-12"></div>
+        <h2 className="mb-8 text-center text-3xl font-semibold text-white">{patchNotes.heading}</h2>
+        <div className="mx-auto mb-12 h-[2px] w-64 bg-[#ff9408]"></div>
         
         <div className="space-y-10">
           {patchNotes.entries.map((patch, index) => (
-            <div key={patch.version} className="border-b border-gray-200 pb-8 last:border-0">
-              <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
-                <h3 className="text-xl font-bold text-gray-800">
+            <div key={patch.version} className="border-b border-[rgba(62,200,216,0.22)] pb-8 last:border-0">
+              <div className="mb-4 flex flex-col md:flex-row md:items-center md:justify-between">
+                <h3 className="text-xl font-bold text-white">
                   {fill(patchNotes.version, { version: patch.version })}
-                  <span className="ml-2 text-sm font-normal text-gray-500">({patch.date})</span>
+                  <span className="ml-2 text-sm font-normal text-[#9eb1c3]">({patch.date})</span>
                 </h3>
                 {index === 0 && (
                   <span className="mt-2 md:mt-0 inline-block bg-[#ff9408] text-white text-xs font-bold px-3 py-1 rounded-full">
@@ -31,7 +31,7 @@ export default function PatchNotes() {
               
               <ul className="list-disc pl-5 space-y-2">
                 {patch.changes.map((change) => (
-                  <li key={change} className="text-gray-700">
+                  <li key={change} className="text-[#c5d4e0]">
                     {change}
                   </li>
                 ))}

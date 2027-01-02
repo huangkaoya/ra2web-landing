@@ -6,7 +6,7 @@ export default async function NotFound() {
 
   return (
     <SubpageLayout title={m.notFound.title}>
-      <p className="text-center text-gray-600 py-8">{m.notFound.body}</p>
+      <p className="py-8 text-center text-[#b9c7d4]">{m.notFound.body}</p>
     </SubpageLayout>
   );
 }

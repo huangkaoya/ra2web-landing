@@ -14,28 +14,28 @@ export default async function NewsPage() {
     <SubpageLayout title={m.news.title}>
       <div className="space-y-8">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-normal uppercase font-['Oswald',sans-serif] mb-4">{m.news.latest}</h2>
-          <div className="w-32 h-[2px] bg-[#ff9408] mx-auto"></div>
+          <h2 className="mb-4 text-3xl font-semibold text-white">{m.news.latest}</h2>
+          <div className="mx-auto h-[2px] w-32 bg-[#ff9408]"></div>
         </div>
 
-        <div className="flex flex-col border-t border-gray-100">
+        <div className="flex flex-col border-t border-[rgba(62,200,216,0.22)]">
           {news.map((item) => (
             <Link 
               key={item.id} 
               href={localizedPath(`/news/${encodeURIComponent(item.slug)}/`, locale)}
-              className="flex flex-col md:flex-row md:items-center justify-between py-4 px-2 border-b border-gray-100 hover:bg-gray-50 transition-all group rounded-none"
+              className="group flex flex-col justify-between rounded-none border-b border-[rgba(62,200,216,0.22)] px-2 py-4 transition-all hover:bg-[#10283d] md:flex-row md:items-center"
             >
-              <div className="flex items-center gap-4 flex-1 min-w-0">
+              <div className="flex min-w-0 flex-1 items-center gap-4">
                 <NewsTag category={item.category || '公告'} />
-                <h3 className="text-base font-bold text-gray-900 group-hover:text-[#ff9408] transition-colors truncate">
+                <h3 className="text-base font-bold leading-6 text-[#f3f7fb] transition-colors group-hover:text-[#ff9408]">
                   {item.title}
                 </h3>
               </div>
               
-              <div className="flex items-center gap-8 text-sm text-gray-400 mt-2 md:mt-0 shrink-0">
+              <div className="mt-2 flex shrink-0 items-center gap-8 text-sm text-[#9eb1c3] md:mt-0">
                 <div className="flex items-center gap-2">
-                  <span className="hidden sm:inline italic">{fill(m.news.author, { name: displayBrand(item.author) })}</span>
-                  <span className="w-1 h-1 bg-gray-300 rounded-full hidden sm:inline"></span>
+                  <span className="hidden italic sm:inline">{fill(m.news.author, { name: displayBrand(item.author) })}</span>
+                  <span className="hidden h-1 w-1 rounded-full bg-[#3a5368] sm:inline"></span>
                   <span className="font-mono tracking-tight">{formatDate(item.published_at || '', locale)}</span>
                 </div>
                 <span className="text-[#ff9408] font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
@@ -47,7 +47,7 @@ export default async function NewsPage() {
         </div>
 
         {news.length === 0 && (
-          <div className="text-center py-20 text-gray-400 italic">
+          <div className="py-20 text-center italic text-[#9eb1c3]">
             {m.news.empty}
           </div>
         )}

@@ -35,9 +35,10 @@ export function localeAlternates(pathname: string, locale: Locale): {
 export function pageMetadata(
   pathname: string,
   locale: Locale,
-  { title, description, type = 'website' }: {
+  { title, description, keywords, type = 'website' }: {
     title: string;
     description: string;
+    keywords?: string;
     type?: 'website' | 'article';
   },
 ): Metadata {
@@ -45,10 +46,12 @@ export function pageMetadata(
   const ogLocale = locale === 'zh' ? 'zh_CN' : 'en_US';
   const alternateLocale = locale === 'zh' ? 'en_US' : 'zh_CN';
   const translated = type !== 'article';
+  const image = new URL('/img/og-image.jpg', SITE_ORIGIN).href;
 
   return {
     title,
     description,
+    ...(keywords ? { keywords } : {}),
     alternates: translated ? { canonical, languages } : { canonical },
     openGraph: {
       title,
@@ -58,7 +61,8 @@ export function pageMetadata(
       siteName: 'RA2WEB',
       type,
       url: canonical,
+      images: [{ url: image, alt: title }],
     },
-    twitter: { card: 'summary', title, description },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
   };
 }

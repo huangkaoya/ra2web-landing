@@ -37,11 +37,11 @@ export default function ShareBar() {
     <>
       {/* 桌面端侧边分享栏 */}
       <aside className="hidden lg:flex flex-col gap-4 sticky top-32 h-fit">
-        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center mb-2">{m.news.share}</p>
+        <p className="mb-2 text-center text-[10px] font-bold uppercase tracking-widest text-[#9eb1c3]">{m.news.share}</p>
         {shareButtons.map((btn) => (
           <button 
             key={btn.name}
-            className={`w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 ${btn.hoverClass} hover:text-white transition-all shadow-sm group`}
+            className={`flex h-10 w-10 items-center justify-center rounded-full bg-[#10283d] text-[#c5d4e0] ${btn.hoverClass} hover:text-white transition-all`}
             title={fill(m.news.shareTo, { name: btn.name })}
           >
             {btn.icon}
@@ -49,7 +49,7 @@ export default function ShareBar() {
         ))}
         <button 
           onClick={handlePrint}
-          className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-800 hover:text-white transition-all shadow-sm group"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-[#10283d] text-[#c5d4e0] transition-all hover:bg-[#ff9408] hover:text-[#1a1204]"
           title={m.news.print}
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -72,11 +72,11 @@ export function MobileShareBar() {
   ];
 
   return (
-    <div className="lg:hidden mt-12 py-6 border-t border-b border-gray-100 flex items-center justify-center gap-6">
-      <span className="text-xs font-bold text-gray-400 uppercase">{m.news.shareArticle}</span>
+    <div className="mt-12 flex items-center justify-center gap-6 border-y border-[rgba(62,200,216,0.22)] py-6 lg:hidden">
+      <span className="text-xs font-bold uppercase text-[#9eb1c3]">{m.news.shareArticle}</span>
       <div className="flex gap-4">
         {shareButtons.map((btn) => (
-          <button key={btn.name} className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 shadow-sm">
+          <button key={btn.name} className="flex h-8 w-8 items-center justify-center rounded-full bg-[#10283d] text-[#c5d4e0]">
             {btn.icon}
           </button>
         ))}
